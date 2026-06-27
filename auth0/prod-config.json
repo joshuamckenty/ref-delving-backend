@@ -1,0 +1,32 @@
+{
+  "AUTH0_DOMAIN": "delving.us.auth0.com",
+  "AUTH0_CLIENT_ID": "FDMSM38n9PEY8s85XcyMUC0jnymhegL7",
+  "AUTH0_KEYWORD_REPLACE_MAPPINGS": {
+    "AUTH0_TENANT_NAME": "delving",
+    "FRONTEND_BASE_URL": "https://app.delving.com",
+    "BACKEND_BASE_URL": "https://api.delving.com",
+    "ALLOWED_ORIGINS": "https://*.delving.com",
+    "CALLBACKS": [
+      "https://app.delving.com/api/auth/callback",
+      "https://*.delving.com/api/auth/callback",
+      "https://*.delving.com/docs/oauth2-redirect",
+      "https://*.delving.com/loginFinalize.html",
+      "https://*-delving-co.vercel.app/loginFinalize.html"
+    ],
+    "LOGOUTS": [
+      "https://*.delving.com/",
+      "https://*.delving.com/logoutFinalize.html"
+    ],
+    "LINKING_CLIENT_ID": "HBg8WVWdljnod9MiJmLifNREXqzRimDe",
+    "LINKING_CLIENT_SECRET": "REPLACE_WITH_LINKING_CLIENT_SECRET",
+    "LINKING_ENDPOINT": "https://YOUR_TENANT.us.webtask.run/REPLACE_WITH_WEBTASK_ID",
+    "POSTMARK_USER": "REPLACE_WITH_POSTMARK_USER",
+    "POSTMARK_PASS": "REPLACE_WITH_POSTMARK_PASS",
+    "GOOGLE_CLIENTID": "REPLACE_WITH_GOOGLE_CLIENT_ID.apps.googleusercontent.com",
+    "GOOGLE_CLIENTSECRET": "REPLACE_WITH_GOOGLE_CLIENT_SECRET",
+    "MSFT_CLIENT_ID": "REPLACE_WITH_MSFT_CLIENT_ID",
+    "MSFT_CLIENTSECRET": "REPLACE_WITH_MSFT_CLIENT_SECRET"
+  },
+  "AUTH0_ALLOW_DELETE": true,
+  "AUTH0_EXCLUDED_RULES": []
+}

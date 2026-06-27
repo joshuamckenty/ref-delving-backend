@@ -1,0 +1,35 @@
+{
+  "AUTH0_DOMAIN": "delving-staging.us.auth0.com",
+  "AUTH0_CLIENT_ID": "6jFEMiS1x5XIZoXODVthhHhXM2ImezE1",
+  "AUTH0_KEYWORD_REPLACE_MAPPINGS": {
+    "AUTH0_TENANT_NAME": "delving-staging",
+    "FRONTEND_BASE_URL": "https://app-staging.delving.com",
+    "BACKEND_BASE_URL": "https://api-staging.delving.com",
+    "ALLOWED_ORIGINS": "https://*-delving-co.vercel.app",
+    "CALLBACKS": [
+      "https://app-staging.delving.com/api/auth/callback",
+      "https://*.delving.com/api/auth/callback",
+      "https://*.delving.com/docs/oauth2-redirect",
+      "https://*-delving-co.vercel.app/api/auth/callback",
+      "https://*-delving-co.vercel.app/docs/oauth2-redirect",
+      "https://*-staging.delving.com/loginFinalize.html",
+      "https://*-delving-co.vercel.app/loginFinalize.html"
+    ],
+    "LOGOUTS": [
+      "https://*.delving.com/",
+      "https://*-delving-co.vercel.app/",
+      "https://*.delving.com/logoutFinalize.html"
+    ],
+    "LINKING_CLIENT_ID": "HBg8WVWdljnod9MiJmLifNREXqzRimDe",
+    "LINKING_CLIENT_SECRET": "REPLACE_WITH_LINKING_CLIENT_SECRET",
+    "LINKING_ENDPOINT": "https://YOUR_TENANT.us.webtask.run/REPLACE_WITH_WEBTASK_ID",
+    "POSTMARK_USER": "REPLACE_WITH_POSTMARK_USER",
+    "POSTMARK_PASS": "REPLACE_WITH_POSTMARK_PASS",
+    "GOOGLE_CLIENTID": "",
+    "GOOGLE_CLIENTSECRET": "",
+    "MSFT_CLIENT_ID": "",
+    "MSFT_CLIENTSECRET": ""
+  },
+  "AUTH0_ALLOW_DELETE": true,
+  "AUTH0_EXCLUDED_RULES": []
+}

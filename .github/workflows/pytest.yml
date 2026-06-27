@@ -1,0 +1,146 @@
+name: Pytest
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest-4-cores
+    services:
+      neo:
+        image: neo4j:5.3
+        ports:
+        - 7475:7474
+        - 7688:7687
+        env:
+          NEO4J_AUTH: neo4j/long3devstring
+    env:
+      AUTH0_DOMAIN: 'dev-v-2dddq6.us.auth0.com'
+      AUTH0_API_AUDIENCE: 'https://api.delving.com/'
+      REDIS_URL: ${{ secrets.REDIS_URL }}  # Used for cacheing auth token
+      PROJECT_ID: 'your-gcp-staging-project'
+      GCP_SECRETS_ID: 'STAGING_PROJECT_NUMBER' # pragma: allowlist secret
+      GCP_SERVICEACCOUNT: 'STAGING_PROJECT_NUMBER-compute@developer.gserviceaccount.com'
+      AUTH0_CLIENT_ID: 'qIdakJ4g57Krr585tx647SZV3a12Kf8o'
+      AUTH0_CLIENT_SECRET: ${{ secrets.DEV_AUTH0_CLIENT_SECRET }}
+      INVITE_CODE_SECRET: ${{ secrets.INVITE_CODE_SECRET }}
+      WORKER_HOST: 'http://127.0.0.1'
+      APP_BASE_URL: 'http://127.0.0.1'
+      NEO_USER: 'neo4j'
+      AUTH0_TEST_PW: ${{ secrets.TEST_USER_PASSWORD }}
+      AUTH0_TEST_ADMIN_PW: ${{ secrets.TEST_ADMIN_USER_PASSWORD }}
+      NEO_PW: 'long3devstring'
+      NEO_URI: 'neo4j://localhost:7688'
+      BETA_ROLE_ID: "rol_C9Du7GDTcCWCuvy4"
+      POSTMARK_ACCOUNT_TOKEN: ${{ secrets.POSTMARK_ACCOUNT_TOKEN }}
+      POSTMARK_SERVER_TOKEN: ${{ secrets.POSTMARK_DEV_SERVER_TOKEN }}
+      NEW_USER_COPY_FOLIOS_FROM_USER_WITH_EMAIL: "sample-workbooks@delving.co"
+      MAXIMUM_WORKBOOK_FILE_SIZE_BYTES: 100000000 # 100MB
+      QUEUES_AVAILABLE: 'False'
+      STRIPE_API_KEY: ${{ secrets.STRIPE_API_KEY }}
+
+    permissions:
+      contents: 'read'
+      id-token: 'write'
+      packages: 'write'
+      deployments: 'write'
+      statuses: 'write'
+    steps:
+    - uses: actions/checkout@main
+    - id: 'auth'
+      name: Authenticate to Google Cloud
+      uses: google-github-actions/auth@v0.4.3
+      with:
+        workload_identity_provider: 'projects/STAGING_PROJECT_NUMBER/locations/global/workloadIdentityPools/gh-auth-pool/providers/my-provider' # pragma: allowlist secret
+        service_account: ${{ env.GCP_SERVICEACCOUNT }}
+        project_id: ${{ env.PROJECT_ID }}
+
+    - uses: actions/setup-python@v4
+      id: setup-python
+      with:
+        python-version: '3.10'
+        # python-version-file: '.python-version'
+
+    - uses: actions/cache@v3
+      id: cache-primes
+      with:
+        path: venv
+        key: ${{ runner.os }}-venv-${{ steps.setup-python.outputs.python-version }}-${{ hashFiles('**/*requirements.txt') }} # (1)
+
+    - name: Install dependencies
+      if: steps.cache-primes.outputs.cache-hit != 'true'
+      run: |
+        pip install --upgrade pip pip-tools setuptools wheel keyring keyrings.google-artifactregistry-auth
+        python -m venv venv
+        . venv/bin/activate
+        pip install --upgrade pip pip-tools
+        pip install -r dev-requirements.txt
+        pip install -r requirements.txt
+
+    - name: test base api
+      run: |
+        . venv/bin/activate
+        pytest api/test -x
+
+    - uses: dorny/paths-filter@v2
+      id: enginechanges
+      with:
+        filters: |
+          src:
+            - 'engine/**'
+
+      # run only if some file in 'src' folder was changed
+    - if: steps.enginechanges.outputs.src == 'true'
+      run: |
+        . venv/bin/activate
+        pytest engine -x -vvv --durations=30
+
+    - uses: dorny/paths-filter@v2
+      id: modelchanges
+      with:
+        filters: |
+          src:
+            - 'api/models/**'
+
+      # run only if some file in 'src' folder was changed
+    - if: steps.modelchanges.outputs.src == 'true'
+      run: |
+        . venv/bin/activate
+        pytest api/models -x -vvv --durations=30
+
+    - uses: dorny/paths-filter@v2
+      id: controllerchanges
+      with:
+        filters: |
+          src:
+            - 'api/controllers/**'
+
+      # run only if some file in 'src' folder was changed
+    - if: steps.controllerchanges.outputs.src == 'true'
+      run: |
+        . venv/bin/activate
+        pytest api/controllers -x -vvv --durations=30
+
+    - uses: dorny/paths-filter@v2
+      id: commschanges
+      with:
+        filters: |
+          src:
+            - 'api/comms/**'
+
+      # run only if some file in 'src' folder was changed
+    - if: steps.commschanges.outputs.src == 'true'
+      run: |
+        . venv/bin/activate
+        pytest api/comms -x -vvv --durations=30
+
+    - name: Google Chat Notification
+      uses: Co-qn/google-chat-notification@releases/v1
+      with:
+        name: Backend Pytest by ${{ github.actor }}
+        url: ${{ secrets.CHAT_WEBHOOK }}
+        status: ${{ job.status }}
+      if: always()

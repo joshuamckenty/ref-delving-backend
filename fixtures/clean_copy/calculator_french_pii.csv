@@ -1,0 +1,18 @@
+﻿Information importante : La réglementation relative à cette fiche de calcul n'est pas encore en vigueur. Cette fiche de calcul a été conçue uniquement à fin d'illustration de l'effet des amendements proposés sur la détermination du capital investi et du plafond de loyer.
+
+This page contains some sample sensitive data types
+
+Date de mise en location ,2022-12-01
+Isolated PII data types
+Email,charlotte.pottingham@calculatrice.co.uk
+Credit card,4242 4242 4242 4242
+SIN,773 259 123
+SSN,612 26 8011
+Phone number,+1 800 884 4242
+Embedded PII data
+Email,{sensitive data included in a wrapping string}charlotte.pottingham@calculatrice.co.uk
+Credit card,Found a credit card number inside a string4242424242424242and it is wrapped on either side
+SIN,Scary|773 259 123stuff here
+SSN,[612 26 8011]<
+Phone number,Phone_#_800-555-1234
+Intl phone number,+442012341234

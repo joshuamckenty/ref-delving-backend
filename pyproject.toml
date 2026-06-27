@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "delving-core"
+version = "0.2.3"
+authors = [
+  { name="Joshua McKenty", email="joshua.mckenty@delving.co" },
+]
+description = "Core engine and api for delving"
+readme = "README.md"
+requires-python = ">=3.10"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    'click',
+    'base64io',
+    'bidict',
+    'blake3',
+    'cryptography',
+    'datasketch',
+    'fuzzywuzzy',
+    'Levenshtein',
+    'longest-increasing-subsequence',
+    'openpyxl',
+    'rule-engine',
+    'shortuuid'
+]
+
+[project.urls]
+"Homepage" = "https://github.com/delving-co/backend"
+"Bug Tracker" = "https://www.pivotaltracker.com/n/projects/2548895"

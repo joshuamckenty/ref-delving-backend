@@ -1,0 +1,13 @@
+python-dotenv==0.21.0
+google-cloud-storage==2.6.0
+google-cloud-secret-manager==2.12.6
+invoke==1.7.3
+redis==4.3.4
+slugify==0.0.1
+docker-compose==1.29.2
+pre-commit==2.20.0
+twine
+build
+keyring
+keyrings.google-artifactregistry-auth
+pytest-xdist

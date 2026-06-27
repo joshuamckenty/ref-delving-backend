@@ -1,0 +1,24 @@
+version: 1
+disable_existing_loggers: False
+formatters:
+  default:
+    "()": uvicorn.logging.AccessFormatter
+    datefmt: "%H:%M:%S"
+    format: '[%(asctime)s.%(msecs)03d] %(levelprefix)s %(message)s %(ctx)s'
+  access:
+    "()": uvicorn.logging.AccessFormatter
+    datefmt: "%H:%M:%S"
+    format: '[%(asctime)s.%(msecs)03d] %(levelprefix)s %(request_line)s %(status_code)s %(ctx)s'
+
+handlers:
+  access:
+    formatter: access
+    class: logging.StreamHandler
+    stream: ext://sys.stdout
+loggers:
+  uvicorn.access:
+    level: DEBUG
+    handlers:
+      - access
+    propagate: no
+    disabled: no

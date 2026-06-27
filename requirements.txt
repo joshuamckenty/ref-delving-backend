@@ -1,0 +1,73 @@
+alembic==1.8.1
+asgi-logger==0.1.0
+auth0-python==3.24.0
+base64io==1.0.3
+better-profanity==0.7.0
+bidict==0.22.0
+blake3
+bleach~=5.0
+chardet
+click==8.1.3
+cryptography==38.0.3
+datasketch==1.5.8
+deprecation~=2.1.0
+detect-secrets==1.4.0
+defusedxml==0.7.1
+Faker==15.3.2
+fastapi==0.85
+fastapi-cache2
+# @ git+https://github.com/long2ice/fastapi-cache.git
+fastapi-crudrouter==0.8.5
+fastapi-auth0==0.3.0
+fastapi-route-logger-middleware==0.2.3
+fuzzywuzzy==0.18.0
+gcp-storage-emulator==2022.6.11
+git+https://github.com/delving-co/oauth-token-cache.git
+google-cloud-secret-manager==2.12.6
+google-cloud-storage==2.6.0
+google-cloud-tasks==2.10.4
+gunicorn==20.1.0
+hiredis==2.0.0
+honcho==1.1.0
+httpx==0.23.0
+humanize~=4.4.0
+invoke==1.7.3
+joblib==1.2.0
+Levenshtein~=0.20
+longest-increasing-subsequence==0.1.7
+mergedeep==1.3.4
+namesgenerator
+neo4j>=5.2.0
+openpyxl==3.0.10
+ormar==0.12.0
+postmarker==1.0
+pretty_errors
+pydantic~=1.9.0
+pyinvoke==1.0.4
+PyJWT==2.6.0
+pytest~=7.2
+pytest-xdist
+# pytest-docker
+# pytest-docker-compose
+pytest-dotenv==0.5.2
+pytest-mock==3.10.0
+python-dotenv==0.21.0
+python-multipart==0.0.5
+python-slugify==6.1.2
+PyYAML<6
+redis==4.3.4
+requests-mock==1.10.0
+requests
+rule-engine==3.5.0
+sentry-sdk==1.9.10
+# sentry-sdk[fastapi]
+# sentry-sdk[starlette]
+shortuuid==1.0.11
+stripe
+tbtrim
+typing==3.7.4.3
+uvicorn
+watchgod==0.8.2
+yappi==1.4.0
+--extra-index-url https://us-west1-python.pkg.dev/your-gcp-staging-project/delving-python-repo/simple/
+delving-anonsheet

@@ -1,0 +1,116 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  labels:
+    cloud.googleapis.com/location: us-west1
+  name: backend-api
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/maxScale: '9'
+        autoscaling.knative.dev/min-scale: '1'
+        run.googleapis.com/cpu-throttling: "false"
+        run.googleapis.com/startup-cpu-boost: 'true'
+    spec:
+      containerConcurrency: 100
+      containers:
+      - image: gcr.io/your-gcp-staging-project/backend:latest
+        command:
+        - gunicorn
+        args:
+        - --preload
+        - --timeout
+        - '0'
+        - -kuvicorn.workers.UvicornWorker
+        - 'api.api:start_app()'
+        - -w
+        - '3'
+        - --threads
+        - '8'
+        - --log-file
+        - '-'
+        env:
+        - name: WEBHOOK_URL
+          value: 'https://chat.googleapis.com/v1/spaces/REPLACE_WITH_SPACE/messages?key=REPLACE_WITH_KEY&token=REPLACE_WITH_TOKEN'
+        - name: WORKER_HOST
+          value: 'https://api-workers.delving.com'
+        - name: APP_BASE_URL
+          value: 'https://app.delving.com'
+        - name: NEO_URI
+          value: 'neo4j+s://REPLACE_WITH_INSTANCE.databases.neo4j.io'
+        - name: NEO_USER
+          value: 'neo4j'
+        - name: NEO_PW
+          valueFrom:
+            secretKeyRef:
+              key: 'latest'
+              name: NEO_PW
+        - name: GOOGLE_CLOUD_PROJECT
+          value: 'your-gcp-prod-project'
+        - name: GCP_SERVICEACCOUNT
+          value: 'PROD_PROJECT_NUMBER-compute@developer.gserviceaccount.com'
+        - name: AUTH0_API_AUDIENCE
+          value: 'https://api.delving.com/'
+        - name: ENVIRONMENT
+          value: 'prod'
+        - name: BETA_ROLE_ID
+          value: 'rol_8JYJSeX53TxavYo7'
+        - name: AUTH0_DOMAIN
+          value: 'delving.us.auth0.com'
+        - name: AUTH0_CLIENT_ID
+          value: 'sfC2ufgnzti2DVWrfyEZe1EkyXn52lLp'  # pragma: allowlist secret
+        - name: MAXIMUM_WORKBOOK_FILE_SIZE_BYTES
+          value: '100000000'  # 100MB
+        - name: QUEUES_AVAILABLE
+          value: 'True'
+        - name: NEW_USER_COPY_FOLIOS_FROM_USER_WITH_EMAIL
+          value: 'sample-workbooks@delving.co'
+        - name: AUTH0_CLIENT_SECRET
+          valueFrom:
+            secretKeyRef:
+              key: 'latest'
+              name: AUTH0_CLIENT_SECRET
+        - name: REDIS_URL
+          valueFrom:
+            secretKeyRef:
+              key: 'latest'
+              name: REDIS_URL
+        - name: GRAPH_NAME
+          value: 'delving'
+        - name: INVITE_CODE_SECRET
+          valueFrom:
+            secretKeyRef:
+              key: 'latest'
+              name: INVITE_CODE_SECRET
+        - name: POSTMARK_ACCOUNT_TOKEN
+          valueFrom:
+            secretKeyRef:
+              key: 'latest'
+              name: POSTMARK_ACCOUNT_TOKEN
+        - name: POSTMARK_SERVER_TOKEN
+          valueFrom:
+            secretKeyRef:
+              key: 'latest'
+              name: POSTMARK_SERVER_TOKEN
+        - name: STRIPE_WEBHOOK_SECRET
+          valueFrom:
+            secretKeyRef:
+              key: 'latest'
+              name: STRIPE_WEBHOOK_SECRET
+        - name: STRIPE_API_KEY
+          valueFrom:
+            secretKeyRef:
+              key: 'latest'
+              name: STRIPE_API_KEY
+        ports:
+        - containerPort: 8000
+          name: http1
+        resources:
+          limits:
+            cpu: 2000m
+            memory: 4096Mi
+      timeoutSeconds: 300
+  traffic:
+  - latestRevision: true
+    percent: 100

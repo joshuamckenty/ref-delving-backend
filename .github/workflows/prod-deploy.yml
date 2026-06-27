@@ -1,0 +1,83 @@
+name: Promote to Prod
+
+on:
+  workflow_dispatch:
+    inputs:
+      deploymentMessage:
+        description: 'Deployment message'
+        required: true
+        default: 'Because I felt like it.'
+
+jobs:
+  printInputs:
+    runs-on: ubuntu-latest
+    steps:
+    - run: |
+        echo "Deployment message: ${{ github.event.inputs.deploymentMessage }}"
+  prodDeploy:
+    runs-on: ubuntu-latest
+    env:
+      PROJECT_ID: 'your-gcp-prod-project'
+    permissions:
+      contents: "read"
+      id-token: "write"
+      packages: "write"
+      deployments: "write"
+      statuses: "write"
+    steps:
+    - uses: actions/checkout@main
+    - name: Install Node.js
+      uses: actions/setup-node@v1
+      with:
+        node-version: '14.x'
+    - name: Install the auth0-deploy-cli
+      run: npm i -g auth0-deploy-cli
+    - name: Import changes to the Auth0 production account
+      env:
+        AUTH0_CLIENT_SECRET: ${{ secrets.PROD_AUTH0_CLIENT_SECRET }}
+        AUTH0_DOMAIN: 'delving.us.auth0.com'
+        AUTH0_CLIENT_ID: 'FDMSM38n9PEY8s85XcyMUC0jnymhegL7'
+      run: a0deploy import --input_file auth0/tenant.yaml auth0/ --config_file ./auth0/prod-config.json
+
+    - name: Create Sentry release
+      uses: getsentry/action-release@v1
+      env:
+        SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+        SENTRY_ORG: delving-inc
+        SENTRY_PROJECT: backend-api
+      with:
+        environment: production
+
+    - name: Deploy API to Prod Cloud Run
+      uses: google-github-actions/deploy-cloudrun@v0.3.0
+      with:
+        region: 'us-west1'
+        metadata: './.deploy/api-prod.yaml'
+        project_id: ${{ env.PROJECT_ID }}
+        credentials: ${{ secrets.GCLOUD_PROD_AUTH }} # Add another service account with access only to PROD and change this to use it.
+    - name: Deploy Worker to Prod Cloud Run
+      uses: google-github-actions/deploy-cloudrun@v0.3.0
+      with:
+        region: 'us-west1'
+        metadata: './.deploy/worker.yaml'
+        project_id: ${{ env.PROJECT_ID }}
+        credentials: ${{ secrets.GCLOUD_PROD_AUTH }} # Add another service account with access only to PROD and change this to use it.
+
+    - id: "auth"
+      name: Authenticate to Google Cloud
+      uses: google-github-actions/auth@v0.4.3
+      with:
+        # workload_identity_provider: "projects/PROD_PROJECT_NUMBER/locations/global/workloadIdentityPools/gh-auth-pool/providers/my-provider" # pragma: allowlist secret
+        # service_account: "PROD_PROJECT_NUMBER-compute@developer.gserviceaccount.com" # pragma: allowlist secret
+          workload_identity_provider: "projects/STAGING_PROJECT_NUMBER/locations/global/workloadIdentityPools/gh-auth-pool/providers/my-provider" # pragma: allowlist secret
+          service_account: "STAGING_PROJECT_NUMBER-compute@developer.gserviceaccount.com" # pragma: allowlist secret
+          project_id: ${{ env.PROJECT_ID }}
+    - name: Create delving dispatch queue
+      run: gcloud tasks queues create dispatch-queue --location us-west1 --project ${{ env.PROJECT_ID }} || true
+    - name: Google Chat Notification
+      uses: Co-qn/google-chat-notification@releases/v1
+      with:
+        name: Backend PROD Deploy by ${{ github.actor }}
+        url: ${{ secrets.CHAT_WEBHOOK }}
+        status: ${{ job.status }}
+      if: always()

@@ -1,0 +1,16 @@
+# action.yml
+name: 'Pytest'
+description: 'Run pytest and return the results'
+inputs:
+  target-folder:  # id of input
+    description: 'What folder to find tests in'
+    required: true
+    default: '.'
+outputs:
+  time: # id of output
+    description: 'Time string'
+runs:
+  using: 'docker'
+  image: 'Dockerfile'
+  args:
+    - ${{ inputs.target-folder }}

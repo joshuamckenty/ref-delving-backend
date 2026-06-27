@@ -1,0 +1,44 @@
+version: '2'
+services:
+  neo-test:
+    image: "neo4j:5.3"
+    ports:
+      - "7475:7474"
+      - "7688:7687"
+    cap_add:
+      - NET_ADMIN
+    volumes:
+    - ./tests/neo-data:/data
+    environment:
+      NEO4J_AUTH: neo4j/local_test_password
+  neo-dev:
+    image: "neo4j:5.3"
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    volumes:
+    - ./neo-data:/data
+    environment:
+      NEO4J_AUTH: neo4j/local_dev_password
+    # command: su - `apt-get install -y iproute2` && su- `tc qdisc add dev eth0 root netem delay 100ms` && neo4j
+  redis-dev:
+    image: "redislabs/redisgraph:edge"
+    ports:
+      - "6379:6379"
+    volumes:
+    -  ./redis-data:/data
+  storage-dev:
+    image: "oittaa/gcp-storage-emulator"
+    ports:
+    - "9023:9023"
+    volumes:
+    - ./buckets:/storage
+    environment:
+      PORT: 9023
+  gcloud-tasks-emulator:
+    image: ghcr.io/delving-co/tasks_emulator:latest
+    command: -host 0.0.0.0 -port 8123 -queue 'projects/your-gcp-staging-project/locations/us-west1/queues/dispatch-queue'
+    ports:
+      - "${TASKS_PORT:-8123}:8123"

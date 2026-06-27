@@ -1,0 +1,13 @@
+name: Cleanup Tasks
+
+on:
+  schedule:
+  - cron: "17 * * * *"
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+    # - name: Call staging cleanup endpoint
+    #   run: curl "https://api-staging-workers.delving.com/task/cleanup"
+    - name: Call prod cleanup endpoint
+      run: curl "https://api-workers.delving.com/task/cleanup"

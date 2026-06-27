@@ -1,0 +1,321 @@
+[
+  {
+    "target": "Sheet1",
+    "changes": {
+      "cell://C2": {
+        "old_value": null,
+        "old_data_type": "n",
+        "new_data_type": "s",
+        "new_value": "did_add_data",
+        "action": "added",
+        "target": "cell://C2",
+        "labels": "C",
+        "key": 2,
+        "old_row": null,
+        "cell_type": "data",
+        "old_cell_type": "data",
+        "impacted_by": null
+      },
+      "cell://C3": {
+        "old_value": "will_clear_data",
+        "old_data_type": "s",
+        "new_data_type": "n",
+        "new_value": null,
+        "action": "deleted",
+        "target": "cell://C3",
+        "labels": "C",
+        "key": 3,
+        "old_row": 3,
+        "cell_type": "data",
+        "old_cell_type": "data",
+        "impacted_by": null
+      },
+      "cell://C4": {
+        "old_value": "will_change_data",
+        "old_data_type": "s",
+        "new_data_type": "s",
+        "new_value": "did_change_data",
+        "action": "changed",
+        "target": "cell://C4",
+        "labels": "C",
+        "key": 4,
+        "old_row": 4,
+        "cell_type": "data",
+        "old_cell_type": "data",
+        "impacted_by": null
+      },
+      "cell://C5": {
+        "old_value": "%3D%22will%20mutate%20to%20data%22",
+        "old_data_type": "f",
+        "new_data_type": "s",
+        "new_value": "did%20mutate%20to%20data",
+        "action": "mutated",
+        "target": "cell://C5",
+        "labels": "C",
+        "key": 5,
+        "old_row": 5,
+        "cell_type": "data",
+        "old_cell_type": "formula",
+        "impacted_by": null
+      },
+      "cell://D2": {
+        "old_value": null,
+        "old_data_type": "n",
+        "new_data_type": "f",
+        "new_value": "%3D%22did%20add%20formula%22",
+        "action": "added",
+        "target": "cell://D2",
+        "labels": "D",
+        "key": 2,
+        "old_row": null,
+        "cell_type": "formula",
+        "old_cell_type": "data",
+        "impacted_by": null
+      },
+      "cell://D3": {
+        "old_value": "%3D%20%22will%20clear%20formula%22",
+        "old_data_type": "f",
+        "new_data_type": "n",
+        "new_value": null,
+        "action": "deleted",
+        "target": "cell://D3",
+        "labels": "D",
+        "key": 3,
+        "old_row": 3,
+        "cell_type": "formula",
+        "old_cell_type": "formula",
+        "impacted_by": null
+      },
+      "cell://D4": {
+        "old_value": "%3D%20%22will%20change%20formula%22",
+        "old_data_type": "f",
+        "new_data_type": "f",
+        "new_value": "%3D%20%22did%20change%20formula%22",
+        "action": "changed",
+        "target": "cell://D4",
+        "labels": "D",
+        "key": 4,
+        "old_row": 4,
+        "cell_type": "formula",
+        "old_cell_type": "formula",
+        "impacted_by": null
+      },
+      "cell://D5": {
+        "old_value": "will%20mutate%20to%20formula",
+        "old_data_type": "s",
+        "new_data_type": "f",
+        "new_value": "%3D%22did%20mutate%20to%20formula%22",
+        "action": "mutated",
+        "target": "cell://D5",
+        "labels": "D",
+        "key": 5,
+        "old_row": 5,
+        "cell_type": "formula",
+        "old_cell_type": "data",
+        "impacted_by": null
+      }
+    },
+    "context": {
+      "cell://B1": {
+        "value": null,
+        "action": "context",
+        "target": "cell://B1",
+        "key": 1,
+        "labels": "B"
+      },
+      "cell://C1": {
+        "value": "Data",
+        "action": "context",
+        "target": "cell://C1",
+        "key": 1,
+        "labels": "C"
+      },
+      "cell://D1": {
+        "value": "Formula",
+        "action": "context",
+        "target": "cell://D1",
+        "key": 1,
+        "labels": "D"
+      },
+      "cell://B2": {
+        "value": null,
+        "action": "context",
+        "target": "cell://B2",
+        "key": 2,
+        "labels": "B"
+      },
+      "cell://B3": {
+        "value": null,
+        "action": "context",
+        "target": "cell://B3",
+        "key": 3,
+        "labels": "B"
+      },
+      "cell://B4": {
+        "value": null,
+        "action": "context",
+        "target": "cell://B4",
+        "key": 4,
+        "labels": "B"
+      },
+      "cell://B5": {
+        "value": null,
+        "action": "context",
+        "target": "cell://B5",
+        "key": 5,
+        "labels": "B"
+      },
+      "cell://A1": {
+        "value": null,
+        "action": "sheet_context",
+        "target": "cell://A1",
+        "key": 1,
+        "labels": "A"
+      },
+      "cell://A2": {
+        "value": "Added",
+        "action": "sheet_context",
+        "target": "cell://A2",
+        "key": 2,
+        "labels": "A"
+      },
+      "cell://C2": {
+        "value": "did_add_data",
+        "action": "sheet_context",
+        "target": "cell://C2",
+        "key": 2,
+        "labels": "C"
+      },
+      "cell://D2": {
+        "value": "%3D%22did%20add%20formula%22",
+        "action": "sheet_context",
+        "target": "cell://D2",
+        "key": 2,
+        "labels": "D"
+      },
+      "cell://A3": {
+        "value": "Cleared",
+        "action": "sheet_context",
+        "target": "cell://A3",
+        "key": 3,
+        "labels": "A"
+      },
+      "cell://C3": {
+        "value": null,
+        "action": "sheet_context",
+        "target": "cell://C3",
+        "key": 3,
+        "labels": "C"
+      },
+      "cell://D3": {
+        "value": null,
+        "action": "sheet_context",
+        "target": "cell://D3",
+        "key": 3,
+        "labels": "D"
+      },
+      "cell://A4": {
+        "value": "Changed",
+        "action": "sheet_context",
+        "target": "cell://A4",
+        "key": 4,
+        "labels": "A"
+      },
+      "cell://C4": {
+        "value": "did_change_data",
+        "action": "sheet_context",
+        "target": "cell://C4",
+        "key": 4,
+        "labels": "C"
+      },
+      "cell://D4": {
+        "value": "%3D%20%22did%20change%20formula%22",
+        "action": "sheet_context",
+        "target": "cell://D4",
+        "key": 4,
+        "labels": "D"
+      },
+      "cell://A5": {
+        "value": "Mutated",
+        "action": "sheet_context",
+        "target": "cell://A5",
+        "key": 5,
+        "labels": "A"
+      },
+      "cell://C5": {
+        "value": "did%20mutate%20to%20data",
+        "action": "sheet_context",
+        "target": "cell://C5",
+        "key": 5,
+        "labels": "C"
+      },
+      "cell://D5": {
+        "value": "%3D%22did%20mutate%20to%20formula%22",
+        "action": "sheet_context",
+        "target": "cell://D5",
+        "key": 5,
+        "labels": "D"
+      }
+    },
+    "action": "changed",
+    "prev_sheet_name": "Sheet1",
+    "curr_sheet_name": "Sheet1",
+    "row_changes": {},
+    "summary": {
+      "changed_rows": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "changed_cols": [
+        "C",
+        "D"
+      ],
+      "context_rows": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "context_cols": [
+        "B",
+        "C",
+        "D"
+      ],
+      "all_rows": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "all_cols": [
+        "B",
+        "C",
+        "D"
+      ],
+      "cell_changes": {
+        "formula": {
+          "changed": 1,
+          "added": 1,
+          "deleted": 1,
+          "mutated": 1
+        },
+        "data": {
+          "changed": 1,
+          "added": 1,
+          "deleted": 1,
+          "mutated": 1
+        }
+      },
+      "row_changes": {
+        "moved": 0,
+        "inserted": 0,
+        "deleted": 0
+      },
+      "max_rows": 5
+    }
+  }
+]

@@ -1,0 +1,49 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Python: SSL FastAPI",
+            "type": "python",
+            "request": "launch",
+            "module": "uvicorn",
+            "args": [
+                "--host=0.0.0.0",
+                "--ssl-keyfile=../certs/localhost.key",
+                "--ssl-certfile=../certs/localhost.crt",
+                "--reload",
+                "--factory",
+                "--workers=4",
+                "--log-config=log_conf.yml",
+                "api.api:start_app"
+            ],
+            "jinja": false,
+            "justMyCode": false
+        },
+        {
+            "name": "Python: FastAPI",
+            "type": "python",
+            "request": "launch",
+            "module": "uvicorn",
+            "args": [
+                "--host=0.0.0.0",
+                "--reload",
+                "--factory",
+                "--workers=4",
+                "--log-config=log_conf.yml",
+                "api.api:start_app"
+            ],
+            "jinja": false,
+            "justMyCode": false
+        }
+    ],
+    "justMyCode": false
+},
+{
+    "name": "Python: Debug Tests",
+    "type": "python",
+    "request": "launch",
+    "module": ".",
+    "purpose": ["debug-test"],
+    // "console": "integratedTerminal",
+    "justMyCode": false
+}

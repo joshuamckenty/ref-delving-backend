@@ -1,0 +1,63 @@
+{
+    "python.testing.pytestArgs": [
+        "-s",
+        "-v",
+        "--no-header",
+        "-m not auth0 and not google and not slow"
+    ],
+    "python.testing.unittestEnabled": false,
+    "python.testing.pytestEnabled": true,
+    "python.testing.unittestArgs": [
+        "-v",
+        "./test",
+        "-p",
+        "*test*.py"
+    ],
+    "files.exclude": {
+        "**/__pycache__": true,
+        "**/*.egg-info": true,
+        "cachedir": true,
+        "neo-data": true,
+        "redis-data": true,
+        "buckets": true,
+        "venv": true,
+        "prof": true,
+        ".pytest_cache": true
+    },
+    "files.insertFinalNewline": true,
+    "python.linting.enabled": true,
+    "python.formatting.provider": "autopep8",
+    "python.linting.flake8Args": [
+        "--max-line-length=150",
+        "--ignore=E402,F841,F401,E302,E305"
+    ],
+    "editor.tabSize": 4,
+    "editor.formatOnSave": false,
+    "editor.formatOnPaste": false,
+    "editor.codeActionsOnSave": {
+        "source.organizeImports": true,
+        "trimTrailingWhitespace": true
+    },
+    "testing.defaultGutterClickAction": "contextMenu",
+    "workbench.colorCustomizations": {
+        "activityBar.activeBackground": "#3b5e83",
+        "activityBar.activeBorder": "#421e2f",
+        "activityBar.background": "#3b5e83",
+        "activityBar.foreground": "#e7e7e7",
+        "activityBar.inactiveForeground": "#e7e7e799",
+        "activityBarBadge.background": "#421e2f",
+        "activityBarBadge.foreground": "#e7e7e7",
+        "sash.hoverBorder": "#3b5e83",
+        "statusBar.background": "#2b4560",
+        "statusBar.foreground": "#e7e7e7",
+        "statusBarItem.hoverBackground": "#3b5e83",
+        "statusBarItem.remoteBackground": "#2b4560",
+        "statusBarItem.remoteForeground": "#e7e7e7",
+        "titleBar.activeBackground": "#2b4560",
+        "titleBar.activeForeground": "#e7e7e7",
+        "titleBar.inactiveBackground": "#2b456099",
+        "titleBar.inactiveForeground": "#e7e7e799",
+        "commandCenter.border": "#e7e7e799"
+    },
+    "peacock.color": "#2b4560"
+}
